@@ -1,0 +1,23 @@
+#!/bin/sh
+# Serve the site locally, including the Small Sites section.
+#
+# Usage: script/server [--no-small-sites] [jekyll serve options...]
+#
+# Mirrors .github/workflows/pages.yml: runs script/fetch-small-sites (which reads
+# $SMALL_SITES_DIR, else ../small-sites), then `jekyll serve`. If neither is set
+# up, ../small-sites is cloned first; an existing checkout is never pulled.
+
+set -e
+
+cd "$(dirname "$0")/.."
+
+if [ "$1" = "--no-small-sites" ]; then
+  shift
+else
+  if [ -z "$SMALL_SITES_DIR" ] && [ ! -d ../small-sites ]; then
+    git clone --depth 1 https://github.com/dasanchez/small-sites.git ../small-sites
+  fi
+  python3 -I script/fetch-small-sites
+fi
+
+exec bundle exec jekyll serve --livereload "$@"
