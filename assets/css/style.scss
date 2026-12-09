@@ -164,28 +164,6 @@ div .web-app-name, div .project-name {
 }
 
 
-// SPEAKING //
-
-.speaking img {
-  position: relative;
-  // left: 20%;
-  top: -10vh;
-  width: 100%;
-  height: auto;
-  opacity: 0.4;
-  z-index: -1;
-}
-
-.speaking table {
-  background-color: #fefefe;
-  width: 100%;
-}
-
-.speaking p {
-  position: relative;
-  top: -10vh;
-}
-
 @media print, screen and (max-width: 1280px) {
   div .web-apps-item, div .project-item {
     flex: 100%;

@@ -4,3 +4,4 @@ _site
 .vscode/settings.json
 /small-sites/
 /_data/small_sites.json
+/.bundle/
